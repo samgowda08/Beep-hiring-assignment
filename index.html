@@ -14,9 +14,9 @@
   input, select { width:100%; font:inherit; padding:10px 12px; border:1px solid #ccc; border-radius:8px; background:#fff; }
   #count { color:var(--muted); font-size:.9rem; margin:10px 16px 0; }
   ul { list-style:none; margin:0; padding:8px 16px 24px; display:grid; gap:10px; }
-  li a { display:block; background:#fff; border:1px solid var(--line); border-radius:10px; padding:12px 14px; color:inherit; text-decoration:none; }
-  li a:focus-visible, li a:hover { border-color:var(--accent); }
+  li .card { display:block; background:#fff; border:1px solid var(--line); border-radius:10px; padding:12px 14px; color:inherit; text-decoration:none; }
   .title { font-weight:600; }
+  .url { color:var(--muted); font-size:.8rem; margin-top:4px; word-break:break-all; }
   .meta { color:var(--muted); font-size:.9rem; margin-top:2px; }
   .empty { color:var(--muted); text-align:center; padding:32px 16px; }
   @media (min-width:640px) {
@@ -58,12 +58,13 @@ function render() {
   }
   for (const j of shown) {
     const li = document.createElement("li");
-    const a = document.createElement("a");
-    a.href = j.url; a.target = "_blank"; a.rel = "noopener";
+    // Plain text, not a link: the data uses placeholder jobs.example.com URLs that don't resolve.
+    const a = document.createElement("div"); a.className = "card";
     const t = document.createElement("div"); t.className = "title"; t.textContent = j.title;
     const m = document.createElement("div"); m.className = "meta";
     m.textContent = `${j.company} · ${j.city} · ${j.experience} · posted ${j.posted_on}`;
-    a.append(t, m); li.append(a); list.append(li);
+    const u = document.createElement("div"); u.className = "url"; u.textContent = j.url;
+    a.append(t, m, u); li.append(a); list.append(li);
   }
 }
 
