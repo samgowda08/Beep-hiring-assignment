@@ -1,0 +1,6 @@
+# Notes
+- **What broke:** `min_years` took the *last* number ("0-2 yrs" -> 2, "1-3 years" -> 3), so most fresher posts were dropped. `normalize_city` looked up aliases case-sensitively ("bangalore" matched, "Bangalore" became "Bangalore"). `dedupe` compared raw company/title/city, so "DATA ANALYST"/"pune" copies survived.
+- **What I changed:** `min_years` returns the smallest number; alias lookup is lowercased and whitespace-collapsed; `dedupe` keys on lowercased company + title + normalized city, and also treats the same URL minus `?utm_...` as a duplicate. 325 posts -> 231 unique -> 164 fresher posts.
+- **Added (backend track):** `search(jobs, city, role_contains, fresher_only)` in `feed.py` (dedupe, normalize, filter, newest first) and `app.py`, a stdlib-only `GET /jobs?city=Pune&q=analyst` (`&fresher=false` for all levels). Tests in `tests/test_search.py`; original tests untouched.
+- **Threw away:** a Flask/FastAPI version; stdlib `http.server` needs no dependencies and is enough for one read-only endpoint.
+- **Limits:** "0-1 years" plus "1 year" counts as fresher (<=1, unchanged rule). Some data is odd (e.g. "Senior Software Engineer" marked Fresher) and I left it in rather than guess. "Navi Mumbai" -> "Mumbai" alias kept as given. No pagination, auth or caching; data is loaded once at start-up.

@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: job-feed
+    runtime: python
+    plan: free
+    buildCommand: "true"
+    startCommand: python app.py
